@@ -1,0 +1,25 @@
+﻿@page "{id:int}"
+@model RazorPagesMovie.Pages.Movies.DetailsModel
+
+@{
+    ViewData["Title"] = "Movie Details";
+}
+
+<div style="max-width:800px; margin:auto;">
+
+    <h1>@Model.Movie.Title</h1>
+
+    @if (!string.IsNullOrEmpty(Model.Movie.PictureUri))
+    {
+        <img src="@Model.Movie.PictureUri" style="width:100%; max-height:800px; object-fit:cover;" />
+    }
+
+    <p><strong>Rank:</strong> @Model.Movie.Rank</p>
+    <p><strong>Price:</strong> $@Model.Movie.Price</p>
+    <p><strong>Release Date:</strong> @Model.Movie.ReleaseDate.ToShortDateString()</p>
+    <p><strong>Genre:</strong> @Model.Movie.Genre</p>
+
+    <a asp-page="./Index" class="btn btn-secondary">Back</a>
+    <button class="btn btn-success">Add to Cart</button>
+
+</div>
